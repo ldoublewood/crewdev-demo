@@ -1,0 +1,14 @@
+{
+  "name": "game-2048",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "可玩的 2048 网页小游戏：游戏结束时自动记录得分，并在页面展示排行榜",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
