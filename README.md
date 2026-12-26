@@ -38,6 +38,6 @@ npm test
 
 成绩保存在仓库根目录下的 `data/scores.json`（相对于 `src/server.js` 的 `data/scores.json`）。
 
-- 该文件以 JSON 数组保存每条得分记录，包含 `id`、`nickname`、`score`、`createdAt` 字段，进程重启后成绩依然保留。
+- 该文件是一个顶层 JSON 对象，形如 `{ "scores": [ ... ] }`，得分记录存放在 `scores` 数组里；每条记录包含 `id`、`gameId`、`nickname`、`score`、`createdAt` 字段（`gameId` 用于同一局重复提交时去重，未提供时为 `null`），进程重启后成绩依然保留。
 - 仓库中不会预置该文件：首次提交成绩时由后端自动创建 `data/` 目录与 `scores.json`；`data/` 已在 `.gitignore` 中忽略，属于本地运行时数据。
 - 若需要重置排行榜，停止服务后删除 `data/scores.json` 即可。
