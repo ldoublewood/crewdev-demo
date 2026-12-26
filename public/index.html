@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2048 小游戏</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel game-panel">
+        <header class="game-header">
+          <h1 class="title">2048</h1>
+          <div class="score-box">
+            <span class="score-label">得分</span>
+            <strong id="score" class="score-value">0</strong>
+          </div>
+        </header>
+
+        <div class="controls">
+          <label class="nickname-label" for="nickname">昵称</label>
+          <input
+            id="nickname"
+            class="nickname-input"
+            name="nickname"
+            type="text"
+            maxlength="24"
+            placeholder="请输入昵称"
+            autocomplete="off"
+          />
+          <button id="new-game" class="btn" type="button">新游戏</button>
+        </div>
+
+        <p class="hint">使用方向键（↑ ↓ ← →）移动方块，相同数字的方块会合并。</p>
+
+        <div id="board" class="board" role="grid" aria-label="2048 棋盘"></div>
+
+        <p id="game-status" class="game-status" role="status" aria-live="polite"></p>
+
+        <div id="submit-area" class="submit-area" hidden>
+          <p id="submit-status" class="submit-status" role="status" aria-live="polite"></p>
+          <button id="submit-retry" class="btn btn-secondary" type="button" hidden>重试提交</button>
+        </div>
+      </section>
+
+      <section class="panel leaderboard-panel">
+        <header class="leaderboard-header">
+          <h2 class="leaderboard-title">排行榜</h2>
+          <button id="refresh-leaderboard" class="btn btn-secondary" type="button">刷新排行榜</button>
+        </header>
+        <p id="leaderboard-status" class="leaderboard-status" role="status" aria-live="polite"></p>
+        <ol id="leaderboard" class="leaderboard" aria-label="所有用户的得分记录"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
