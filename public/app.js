@@ -72,7 +72,8 @@ function renderSubmitState(state) {
     submitBtn.hidden = true;
     return;
   }
-  submitAreaEl.hidden = false;
+  // 上一局迟到的提交结果不占用当前对局的提示区域，避免干扰正在进行的这一局
+  submitAreaEl.hidden = Boolean(state.stale);
   submitStatusEl.dataset.phase = state.phase;
   submitStatusEl.textContent = state.message;
   submitBtn.hidden = !state.canRetry;
@@ -141,7 +142,8 @@ function startNewGame() {
 newGameBtn.addEventListener('click', startNewGame);
 
 submitBtn.addEventListener('click', () => {
-  attemptSubmit();
+  // 重试提交失败的那一局（可能是上一局），不会用当前对局尚未结束的分数
+  submitFlow.retry({ nickname: nicknameEl.value });
 });
 
 // 排行榜
